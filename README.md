@@ -1,9 +1,5 @@
 # Sistema de Gestión Hospitalaria
 
-[![Python Version](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Code Style](https://img.shields.io/badge/code%20style-PEP%208-orange.svg)](https://www.python.org/dev/peps/pep-0008/)
-
 Sistema integral de gestión hospitalaria que demuestra la implementación de múltiples patrones de diseño de software con enfoque educativo y profesional en el dominio de la salud.
 
 ---
