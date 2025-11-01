@@ -477,9 +477,8 @@ def main():
         print("  PERSISTENCIA - Guardado y recuperación de datos")
 
         print("\n" + "=" * 70)
-        print("\n✓ Todos los patrones y servicios funcionan correctamente")
-        print("✓ Sistema listo para uso en producción")
-        print("✓ Datos guardados en: data/registro_hospitalario.dat\n")
+        print("\n Todos los patrones y servicios funcionan correctamente")
+        print(" Datos guardados en: data/registro_hospitalario.dat\n")
 
     except Exception as e:
         print(f"\n[ERROR] Ocurrió un error durante la ejecución:")

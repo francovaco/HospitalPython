@@ -62,7 +62,7 @@ class ConsultaService:
             ValueError: Si la consulta no está en estado correcto
         """
         consulta.iniciar()
-        print(f"✓ Consulta {consulta.get_numero_consulta()} iniciada")
+        print(f"[OK] Consulta {consulta.get_numero_consulta()} iniciada")
 
     def finalizar_consulta(
             self,
@@ -99,7 +99,7 @@ class ConsultaService:
 
         # Finalizar
         consulta.finalizar()
-        print(f"✓ Consulta {consulta.get_numero_consulta()} finalizada")
+        print(f"[OK] Consulta {consulta.get_numero_consulta()} finalizada")
 
     def cancelar_consulta(self, consulta: Consulta) -> None:
         """
@@ -112,4 +112,4 @@ class ConsultaService:
             ValueError: Si la consulta no puede cancelarse
         """
         consulta.cancelar()
-        print(f"✓ Consulta {consulta.get_numero_consulta()} cancelada")
+        print(f"[OK] Consulta {consulta.get_numero_consulta()} cancelada")

@@ -86,14 +86,14 @@ class TratamientoIntensivo(TratamientoStrategy):
 
         # Protocolo UCI
         print("\nProtocolo UCI:")
-        print("  ✓ Activar monitoreo de signos vitales (temperatura, presión, FC)")
-        print("  ✓ Asignar enfermero dedicado (ratio 1:2)")
-        print("  ✓ Evaluación médica cada 2-4 horas")
-        print("  ✓ Laboratorios seriados según protocolo")
-        print("  ✓ Soporte ventilatorio si es necesario")
-        print("  ✓ Balance hídrico estricto")
-        print("  ✓ Equipo multidisciplinario disponible")
-        print("  ✓ Registro continuo en historia clínica")
+        print("  - Activar monitoreo de signos vitales (temperatura, presión, FC)")
+        print("  - Asignar enfermero dedicado (ratio 1:2)")
+        print("  - Evaluación médica cada 2-4 horas")
+        print("  - Laboratorios seriados según protocolo")
+        print("  - Soporte ventilatorio si es necesario")
+        print("  - Balance hídrico estricto")
+        print("  - Equipo multidisciplinario disponible")
+        print("  - Registro continuo en historia clínica")
 
         print("\n[SISTEMA] Sistemas de monitoreo automático activados")
         print("[SISTEMA] Alertas críticas configuradas")

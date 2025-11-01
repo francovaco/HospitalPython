@@ -50,7 +50,7 @@ class StockService:
         if codigo in self._stocks:
             stock = self._stocks[codigo]
             stock.aumentar_stock(cantidad)
-            print(f"✓ Stock actualizado: {medicamento.get_nombre_generico()} (+{cantidad})")
+            print(f"[OK] Stock actualizado: {medicamento.get_nombre_generico()} (+{cantidad})")
         else:
             # Crear nuevo registro
             stock = StockFarmacia(
@@ -62,7 +62,7 @@ class StockService:
                 stock_maximo=stock_maximo
             )
             self._stocks[codigo] = stock
-            print(f"✓ Stock registrado: {medicamento.get_nombre_generico()} ({cantidad} unidades)")
+            print(f"[OK] Stock registrado: {medicamento.get_nombre_generico()} ({cantidad} unidades)")
 
         # Verificar alertas
         self._verificar_alertas(stock)
@@ -92,7 +92,7 @@ class StockService:
         stock = self._stocks[codigo]
         stock.disminuir_stock(cantidad)
 
-        print(f"✓ Stock actualizado: {medicamento.get_nombre_generico()} (-{cantidad})")
+        print(f"[OK] Stock actualizado: {medicamento.get_nombre_generico()} (-{cantidad})")
 
         # Verificar alertas
         self._verificar_alertas(stock)

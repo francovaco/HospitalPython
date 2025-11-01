@@ -53,7 +53,7 @@ class FacturacionService:
         if paciente.tiene_obra_social():
             factura.aplicar_cobertura_obra_social(paciente.get_obra_social())
 
-        print(f"✓ Factura {factura.get_numero_factura()} generada")
+        print(f"[OK] Factura {factura.get_numero_factura()} generada")
         return factura
 
     def generar_factura_internacion(
@@ -96,7 +96,7 @@ class FacturacionService:
         if paciente.tiene_obra_social():
             factura.aplicar_cobertura_obra_social(paciente.get_obra_social())
 
-        print(f"✓ Factura {factura.get_numero_factura()} generada")
+        print(f"[OK] Factura {factura.get_numero_factura()} generada")
         return factura
 
     def calcular_total_con_cobertura(

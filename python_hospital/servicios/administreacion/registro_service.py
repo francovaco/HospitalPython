@@ -52,6 +52,6 @@ class RegistroService:
         confirmacion = input("¿Está seguro de limpiar todos los datos? (si/no): ")
         if confirmacion.lower() == 'si':
             self._registro.limpiar_registro()
-            print("✓ Sistema limpiado correctamente")
+            print("[OK] Sistema limpiado correctamente")
         else:
             print("Operación cancelada")

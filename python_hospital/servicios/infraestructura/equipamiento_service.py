@@ -56,7 +56,7 @@ class EquipamientoService:
         )
 
         self._equipos[codigo] = equipo
-        print(f"✓ Equipamiento {codigo} registrado: {nombre}")
+        print(f"[OK] Equipamiento {codigo} registrado: {nombre}")
 
         return equipo
 
@@ -104,7 +104,7 @@ class EquipamientoService:
             proximo_mantenimiento: Fecha del próximo mantenimiento
         """
         equipo.finalizar_mantenimiento(proximo_mantenimiento)
-        print(f"✓ Mantenimiento {tipo_mantenimiento} registrado para {equipo.get_codigo()}")
+        print(f"[OK] Mantenimiento {tipo_mantenimiento} registrado para {equipo.get_codigo()}")
         print(f"  Próximo mantenimiento: {proximo_mantenimiento}")
 
     def obtener_proximos_mantenimiento(self, dias: int = 15) -> List[EquipamientoMedico]:
@@ -136,4 +136,4 @@ class EquipamientoService:
             ubicacion: Ubicación (sala, UCI, etc.)
         """
         equipo.set_ubicacion(ubicacion)
-        print(f"✓ Equipamiento {equipo.get_codigo()} asignado a {ubicacion}")
+        print(f"[OK] Equipamiento {equipo.get_codigo()} asignado a {ubicacion}")

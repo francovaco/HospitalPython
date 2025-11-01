@@ -82,6 +82,10 @@ class PacienteUCI(PacienteInternado):
         """Retorna si requiere ventilación mecánica."""
         return self._requiere_ventilacion
 
+    def get_requiere_ventilacion(self) -> bool:
+        """Retorna si requiere ventilación mecánica (alias de requiere_ventilacion)."""
+        return self._requiere_ventilacion
+
     def set_requiere_ventilacion(self, requiere: bool) -> None:
         """Establece si requiere ventilación mecánica."""
         self._requiere_ventilacion = requiere

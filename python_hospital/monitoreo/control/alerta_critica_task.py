@@ -6,13 +6,13 @@ Thread daemon que observa monitores y genera alertas cuando detecta valores crí
 
 import threading
 import time
-from typing import TYPE_CHECKING, Tuple
+from typing import TYPE_CHECKING, Tuple, Union, Any
 
 from constantes import (
     INTERVALO_EVALUACION_ALERTAS,
     TEMPERATURA_CRITICA_BAJA,
     TEMPERATURA_CRITICA_ALTA,
-    PRESION_SISTOLICA_CRITICA,
+    PRESION_SISTOLICA_CRITICA_BAJA,
     PRESION_SISTOLICA_CRITICA_ALTA,
     FRECUENCIA_CRITICA_BAJA,
     FRECUENCIA_CRITICA_ALTA
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from python_hospital.monitoreo.sensores.monitor_frecuencia_task import MonitorFrecuenciaTask
 
 
-class AlertaCriticaTask(threading.Thread, Observer[float], Observer[Tuple[int, int]], Observer[int]):
+class AlertaCriticaTask(threading.Thread, Observer[Union[float, Tuple[int, int], int]]):
     """Sistema de alertas que observa múltiples monitores."""
 
     def __init__(
@@ -122,7 +122,7 @@ class AlertaCriticaTask(threading.Thread, Observer[float], Observer[Tuple[int, i
 
         # Evaluar presión arterial
         sistolica, diastolica = self._ultima_presion
-        if sistolica < PRESION_SISTOLICA_CRITICA:
+        if sistolica < PRESION_SISTOLICA_CRITICA_BAJA:
             self._generar_alerta(
                 TipoAlerta.PRESION,
                 self._ultima_presion,
@@ -152,7 +152,7 @@ class AlertaCriticaTask(threading.Thread, Observer[float], Observer[Tuple[int, i
     def _generar_alerta(
             self,
             tipo_alerta: TipoAlerta,
-            valor_critico: any,
+            valor_critico: Any,
             nivel: NivelSeveridad
     ) -> None:
         """

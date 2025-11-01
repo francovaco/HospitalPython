@@ -74,7 +74,7 @@ class AdministracionService:
         # Marcar receta como dispensada
         receta.marcar_como_dispensada()
 
-        print(f"✓ Receta {receta.get_numero_receta()} dispensada correctamente")
+        print(f"[OK] Receta {receta.get_numero_receta()} dispensada correctamente")
 
         return administracion
 

@@ -37,7 +37,7 @@ class PersistenciaService:
         """Crea el directorio de datos si no existe."""
         if not os.path.exists(DIRECTORIO_DATA):
             os.makedirs(DIRECTORIO_DATA)
-            print(f"✓ Directorio {DIRECTORIO_DATA}/ creado")
+            print(f"[OK] Directorio {DIRECTORIO_DATA}/ creado")
 
     @staticmethod
     def persistir_registro(registro: RegistroHospitalario) -> None:
@@ -61,7 +61,7 @@ class PersistenciaService:
             with open(ruta, 'wb') as archivo:
                 pickle.dump(registro, archivo)
 
-            print(f"✓ Registro hospitalario guardado en {ruta}")
+            print(f"[OK] Registro hospitalario guardado en {ruta}")
 
         except IOError as e:
             raise ErrorEscrituraException(
@@ -99,7 +99,7 @@ class PersistenciaService:
             with open(ruta, 'rb') as archivo:
                 registro = pickle.load(archivo)
 
-            print(f"✓ Registro hospitalario cargado desde {ruta}")
+            print(f"[OK] Registro hospitalario cargado desde {ruta}")
             return registro
 
         except pickle.UnpicklingError as e:
@@ -142,7 +142,7 @@ class PersistenciaService:
 
         try:
             os.remove(ruta)
-            print(f"✓ Archivo {ruta} eliminado")
+            print(f"[OK] Archivo {ruta} eliminado")
         except Exception as e:
             raise PersistenciaException(
                 nombre_archivo=NOMBRE_ARCHIVO_REGISTRO,
@@ -180,7 +180,7 @@ class PersistenciaService:
 
         try:
             shutil.copy2(ruta_original, ruta_backup)
-            print(f"✓ Backup creado: {ruta_backup}")
+            print(f" Backup creado: {ruta_backup}")
         except Exception as e:
             raise ErrorEscrituraException(
                 nombre_archivo=nombre_backup,

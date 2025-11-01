@@ -59,7 +59,7 @@ class TratamientoService:
             medicamento: Medicamento a prescribir
         """
         tratamiento.agregar_medicamento(medicamento)
-        print(f"✓ Medicamento {medicamento.get_nombre_generico()} prescrito")
+        print(f"[OK] Medicamento {medicamento.get_nombre_generico()} prescrito")
 
     def iniciar_tratamiento(self, tratamiento: 'Tratamiento') -> None:
         """
@@ -82,7 +82,7 @@ class TratamientoService:
         if tratamiento.get_paciente().get_historia_clinica():
             tratamiento.get_paciente().get_historia_clinica().agregar_tratamiento(tratamiento)
 
-        print(f"✓ Tratamiento iniciado para {tratamiento.get_paciente().get_nombre()}")
+        print(f"[OK] Tratamiento iniciado para {tratamiento.get_paciente().get_nombre()}")
 
     def finalizar_tratamiento(self, tratamiento: 'Tratamiento') -> None:
         """
@@ -98,4 +98,4 @@ class TratamientoService:
             raise ValueError("El tratamiento no está activo")
 
         tratamiento.finalizar()
-        print(f"✓ Tratamiento finalizado para {tratamiento.get_paciente().get_nombre()}")
+        print(f"[OK] Tratamiento finalizado para {tratamiento.get_paciente().get_nombre()}")

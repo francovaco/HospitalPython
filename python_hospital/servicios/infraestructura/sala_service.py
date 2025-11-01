@@ -53,7 +53,7 @@ class SalaService:
         )
 
         self._registro.registrar_sala(sala)
-        print(f"✓ Sala {numero_sala} registrada - Capacidad: {capacidad} camas")
+        print(f"[OK] Sala {numero_sala} registrada - Capacidad: {capacidad} camas")
 
         return sala
 

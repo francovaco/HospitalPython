@@ -60,7 +60,7 @@ class InternacionService:
         # Asignar cama y sala
         internacion.asignar_cama(cama, sala)
 
-        print(f"✓ Paciente {paciente_ambulatorio.get_nombre()} internado en sala {sala.get_numero()}")
+        print(f"[OK] Paciente {paciente_ambulatorio.get_nombre()} internado en sala {sala.get_numero()}")
         return internacion
 
     def asignar_cama(
@@ -90,7 +90,7 @@ class InternacionService:
         paciente.asignar_cama(cama)
         paciente.asignar_sala(sala)
 
-        print(f"✓ Cama {cama.get_numero()} asignada a {paciente.get_nombre()}")
+        print(f"[OK] Cama {cama.get_numero()} asignada a {paciente.get_nombre()}")
 
     def dar_alta(
             self,
@@ -122,5 +122,5 @@ class InternacionService:
         paciente.liberar_cama()
         paciente.registrar_egreso(date.today())
 
-        print(f"✓ Alta otorgada a {paciente.get_nombre()}")
+        print(f"[OK] Alta otorgada a {paciente.get_nombre()}")
         print(f"  Días de internación: {internacion.calcular_dias_internacion()}")

@@ -40,7 +40,7 @@ class CamaService:
         # Agregar cama a la sala
         sala.agregar_cama(cama)
 
-        print(f"✓ Cama {numero_cama} registrada en sala {sala.get_numero()}")
+        print(f"[OK] Cama {numero_cama} registrada en sala {sala.get_numero()}")
 
         return cama
 
@@ -63,7 +63,7 @@ class CamaService:
             raise CamaNoDisponibleException(cama, cama.get_estado())
 
         cama.asignar_paciente(paciente)
-        print(f"✓ Paciente {paciente.get_nombre()} asignado a cama {cama.get_numero()}")
+        print(f"[OK] Paciente {paciente.get_nombre()} asignado a cama {cama.get_numero()}")
 
     def liberar_cama(self, cama: Cama) -> None:
         """
@@ -76,7 +76,7 @@ class CamaService:
             ValueError: Si la cama no está ocupada
         """
         cama.liberar()
-        print(f"✓ Cama {cama.get_numero()} liberada - Estado: Limpieza")
+        print(f"[OK] Cama {cama.get_numero()} liberada - Estado: Limpieza")
 
     def marcar_disponible(self, cama: Cama) -> None:
         """
@@ -89,7 +89,7 @@ class CamaService:
             ValueError: Si no está en estado limpieza
         """
         cama.marcar_como_disponible()
-        print(f"✓ Cama {cama.get_numero()} disponible")
+        print(f"[OK] Cama {cama.get_numero()} disponible")
 
     def poner_en_mantenimiento(self, cama: Cama) -> None:
         """
@@ -102,7 +102,7 @@ class CamaService:
             ValueError: Si la cama está ocupada
         """
         cama.poner_en_mantenimiento()
-        print(f"✓ Cama {cama.get_numero()} en mantenimiento")
+        print(f"[OK] Cama {cama.get_numero()} en mantenimiento")
 
     def finalizar_mantenimiento(self, cama: Cama) -> None:
         """
@@ -112,7 +112,7 @@ class CamaService:
             cama: Cama
         """
         cama.finalizar_mantenimiento()
-        print(f"✓ Cama {cama.get_numero()} disponible (mantenimiento finalizado)")
+        print(f"[OK] Cama {cama.get_numero()} disponible (mantenimiento finalizado)")
 
     def buscar_disponibles_en_sala(self, sala: 'Sala') -> List[Cama]:
         """
