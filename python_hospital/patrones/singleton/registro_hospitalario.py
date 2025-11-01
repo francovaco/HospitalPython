@@ -211,7 +211,7 @@ class RegistroHospitalario:
         Raises:
             ValueError: Si ya existe una sala con ese número
         """
-        numero_sala = sala.get_numero_sala()
+        numero_sala = sala.get_numero()  # CORREGIDO: era get_numero_sala()
         if numero_sala in self._salas:
             raise ValueError(f"Ya existe una sala registrada con número {numero_sala}")
         self._salas[numero_sala] = sala

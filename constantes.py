@@ -126,6 +126,9 @@ STOCK_MINIMO_DEFAULT = 10            # Stock mínimo por defecto
 STOCK_MAXIMO_DEFAULT = 1000          # Stock máximo por defecto
 DIAS_ALERTA_VENCIMIENTO = 30         # Días antes de vencimiento para alertar
 
+# Recetas médicas
+VALIDEZ_RECETA_DIAS = 30             # Validez por defecto de una receta en días
+
 
 # ========================================================================
 # MENSAJES DEL SISTEMA
