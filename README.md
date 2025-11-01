@@ -1,5 +1,9 @@
 # Sistema de Gestión Hospitalaria
 
+[![Python Version](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Code Style](https://img.shields.io/badge/code%20style-PEP%208-orange.svg)](https://www.python.org/dev/peps/pep-0008/)
+
 Sistema integral de gestión hospitalaria que demuestra la implementación de múltiples patrones de diseño de software con enfoque educativo y profesional en el dominio de la salud.
 
 ---
@@ -17,6 +21,8 @@ Sistema integral de gestión hospitalaria que demuestra la implementación de m�
 - [Módulos del Sistema](#módulos-del-sistema)
 - [Documentación Técnica](#documentación-técnica)
 - [Testing y Validación](#testing-y-validación)
+- [Contribución](#contribución)
+- [Licencia](#licencia)
 
 ---
 
@@ -1486,3 +1492,362 @@ try:
 except ValueError as e:
     assert "protocolo" in str(e).lower()
 ```
+
+---
+
+## Contribución
+
+### Cómo Agregar un Nuevo Tipo de Paciente
+
+#### Paso 1: Definir Constantes
+
+En `constantes.py`:
+```python
+# Constantes del nuevo tipo de paciente
+CAMAS_POR_DIALISIS = 4
+RATIO_ENFERMERO_PACIENTE_DIALISIS = 1
+```
+
+#### Paso 2: Crear Entidad
+
+En `entidades/pacientes/paciente_dialisis.py`:
+```python
+from python_hospital.entidades.pacientes.paciente import Paciente
+from python_hospital.constantes import CAMAS_POR_DIALISIS
+
+class PacienteDialisis(Paciente):
+    """Entidad Paciente en Diálisis - solo datos."""
+
+    def __init__(self, dni: int, nombre: str, apellido: str, 
+                 tipo_dialisis: str, frecuencia_semanal: int):
+        super().__init__(dni, nombre, apellido)
+        self._tipo_dialisis = tipo_dialisis
+        self._frecuencia_semanal = frecuencia_semanal
+        self._maquina_asignada = None
+
+    def get_tipo_dialisis(self) -> str:
+        return self._tipo_dialisis
+
+    def set_tipo_dialisis(self, tipo_dialisis: str) -> None:
+        self._tipo_dialisis = tipo_dialisis
+
+    def get_frecuencia_semanal(self) -> int:
+        return self._frecuencia_semanal
+
+    def set_frecuencia_semanal(self, frecuencia: int) -> None:
+        self._frecuencia_semanal = frecuencia
+
+    def get_maquina_asignada(self) -> Optional[str]:
+        return self._maquina_asignada
+
+    def set_maquina_asignada(self, maquina: Optional[str]) -> None:
+        self._maquina_asignada = maquina
+```
+
+#### Paso 3: Registrar en Factory
+
+En `patrones/factory/paciente_factory.py`:
+```python
+from python_hospital.entidades.pacientes.paciente_dialisis import PacienteDialisis
+
+@staticmethod
+def _crear_paciente_dialisis() -> PacienteDialisis:
+    """Crea paciente en diálisis con datos de ejemplo."""
+    return PacienteDialisis(
+        dni=41555777,
+        nombre="Laura",
+        apellido="Martínez",
+        tipo_dialisis="Hemodiálisis",
+        frecuencia_semanal=3
+    )
+
+@staticmethod
+def crear_paciente(tipo: str) -> Paciente:
+    factories = {
+        "ambulatorio": PacienteFactory._crear_paciente_ambulatorio,
+        "internado": PacienteFactory._crear_paciente_internado,
+        "uci": PacienteFactory._crear_paciente_uci,
+        "dialisis": PacienteFactory._crear_paciente_dialisis  # Nuevo
+    }
+
+    if tipo.lower() not in factories:
+        raise ValueError(f"Tipo de paciente desconocido: {tipo}")
+
+    return factories[tipo.lower()]()
+```
+
+#### Paso 4: Usar el Nuevo Tipo
+
+```python
+from python_hospital.patrones.factory.paciente_factory import PacienteFactory
+
+# Crear paciente de diálisis
+paciente_dialisis = PacienteFactory.crear_paciente("dialisis")
+
+# Usar en el sistema
+registro.registrar_paciente(paciente_dialisis)
+```
+
+---
+
+### Cómo Agregar una Nueva Estrategia de Tratamiento
+
+#### Paso 1: Crear Estrategia
+
+En `patrones/strategy/impl/tratamiento_domiciliario.py`:
+```python
+from python_hospital.patrones.strategy.tratamiento_strategy import TratamientoStrategy
+from python_hospital.entidades.tratamientos.tratamiento import Tratamiento
+from python_hospital.constantes import (
+    MIN_MEDICAMENTOS_AMBULATORIO,
+    MAX_MEDICAMENTOS_AMBULATORIO
+)
+
+class TratamientoDomiciliario(TratamientoStrategy):
+    """
+    Estrategia de tratamiento domiciliario.
+    
+    Protocolo:
+    - Control telefónico cada 48 horas
+    - Visitas domiciliarias semanales
+    - Medicamentos de administración oral
+    - Seguimiento por enfermería domiciliaria
+    """
+
+    def aplicar_tratamiento(self, tratamiento: Tratamiento) -> None:
+        """
+        Aplica protocolo de tratamiento domiciliario.
+        
+        Args:
+            tratamiento: Tratamiento a aplicar
+            
+        Raises:
+            ValueError: Si el tratamiento no cumple protocolo
+        """
+        print("\nIniciando tratamiento domiciliario")
+        print("=" * 70)
+        print("Protocolo: Seguimiento telefónico y visitas domiciliarias")
+        
+        # Validar cantidad de medicamentos
+        medicamentos = tratamiento.get_medicamentos()
+        cantidad = len(medicamentos)
+        
+        if cantidad < MIN_MEDICAMENTOS_AMBULATORIO or \
+           cantidad > MAX_MEDICAMENTOS_AMBULATORIO:
+            raise ValueError(
+                f"Tratamiento domiciliario requiere {MIN_MEDICAMENTOS_AMBULATORIO}-"
+                f"{MAX_MEDICAMENTOS_AMBULATORIO} medicamentos. Recibidos: {cantidad}"
+            )
+        
+        # Mostrar medicamentos
+        print("\nMedicamentos - Administración oral:")
+        for idx, med in enumerate(medicamentos, 1):
+            print(f"  {idx}. {med.get_nombre()}")
+            print(f"     Presentación: {med.get_forma_farmaceutica()}")
+            print(f"     Vía: Oral en domicilio")
+            print(f"     Frecuencia: Según indicación")
+        
+        # Protocolo
+        print("\nProtocolo de seguimiento domiciliario:")
+        print("  - Control telefónico cada 48 horas")
+        print("  - Visita de enfermería semanal")
+        print("  - Monitoreo de adherencia al tratamiento")
+        print("  - Registro de eventos adversos")
+        print("  - Coordinación con médico de cabecera")
+        print("  - Disponibilidad de guardia médica 24/7")
+        print("=" * 70)
+        
+        print(f"[OK] Tratamiento domiciliario iniciado para {tratamiento.get_paciente().get_nombre_completo()}")
+```
+
+#### Paso 2: Registrar en Factory
+
+En `patrones/factory/tratamiento_factory.py`:
+```python
+from python_hospital.patrones.strategy.impl.tratamiento_domiciliario import TratamientoDomiciliario
+
+@staticmethod
+def crear_tratamiento(tipo: str, paciente: Paciente) -> Tratamiento:
+    estrategias = {
+        "ambulatorio": TratamientoAmbulatorio(),
+        "internacion": TratamientoInternacion(),
+        "intensivo": TratamientoIntensivo(),
+        "domiciliario": TratamientoDomiciliario()  # Nueva estrategia
+    }
+
+    if tipo.lower() not in estrategias:
+        raise ValueError(f"Tipo de tratamiento desconocido: {tipo}")
+
+    estrategia = estrategias[tipo.lower()]
+    tratamiento = Tratamiento(paciente=paciente)
+    tratamiento.set_estrategia(estrategia)
+
+    return tratamiento
+```
+
+#### Paso 3: Usar la Nueva Estrategia
+
+```python
+from python_hospital.patrones.factory.tratamiento_factory import TratamientoFactory
+from python_hospital.servicios.tratamientos.tratamiento_service import TratamientoService
+
+# Crear tratamiento con nueva estrategia
+tratamiento = TratamientoFactory.crear_tratamiento("domiciliario", paciente)
+
+# Prescribir medicamentos
+tratamiento_service = TratamientoService()
+tratamiento_service.prescribir_medicamento(tratamiento, medicamento1)
+tratamiento_service.prescribir_medicamento(tratamiento, medicamento2)
+
+# Iniciar (aplica la estrategia)
+tratamiento_service.iniciar_tratamiento(tratamiento)
+```
+
+---
+
+### Cómo Agregar un Nuevo Sensor
+
+#### Paso 1: Crear Clase de Sensor
+
+En `monitoreo/sensores/monitor_oximetria_task.py`:
+```python
+import threading
+import time
+import random
+from typing import List
+from python_hospital.patrones.observer.observable import Observable
+from python_hospital.patrones.observer.observer import Observer
+from python_hospital.constantes import INTERVALO_MONITOR_FRECUENCIA  # Reusar
+
+class MonitorOximetriaTask(threading.Thread, Observable[int]):
+    """
+    Monitor de saturación de oxígeno (SpO2).
+    
+    Simula lecturas cada N segundos y notifica a observadores.
+    Rango normal: 95-100%
+    Rango crítico: < 90%
+    """
+
+    def __init__(self, paciente):
+        threading.Thread.__init__(self, daemon=True)
+        Observable.__init__(self)
+        self._paciente = paciente
+        self._detenido = threading.Event()
+        self._intervalo = INTERVALO_MONITOR_FRECUENCIA  # 2 segundos
+
+    def run(self) -> None:
+        """Ejecuta monitoreo continuo."""
+        print(f"[Monitor Oximetría] Iniciado para paciente {self._paciente.get_nombre_completo()}")
+        
+        while not self._detenido.is_set():
+            oximetria = self._leer_oximetria()
+            self.notificar_observadores(oximetria)
+            time.sleep(self._intervalo)
+        
+        print(f"[Monitor Oximetría] Detenido para paciente {self._paciente.get_nombre_completo()}")
+
+    def _leer_oximetria(self) -> int:
+        """Simula lectura de saturación de oxígeno."""
+        return random.randint(85, 100)  # Incluye valores críticos
+
+    def detener(self) -> None:
+        """Detiene el monitoreo de forma segura."""
+        self._detenido.set()
+
+    def esta_detenido(self) -> bool:
+        """Verifica si el monitor está detenido."""
+        return self._detenido.is_set()
+```
+
+#### Paso 2: Agregar Constantes
+
+En `constantes.py`:
+```python
+# === RANGOS DE SIGNOS VITALES ===
+# ... existentes ...
+
+# Saturación de Oxígeno (SpO2)
+OXIMETRIA_MIN = 85  # %
+OXIMETRIA_MAX = 100  # %
+OXIMETRIA_CRITICA = 90  # % (hipoxemia)
+```
+
+#### Paso 3: Integrar en Sistema de Alertas
+
+En `monitoreo/control/alerta_critica_task.py`:
+```python
+from python_hospital.monitoreo.sensores.monitor_oximetria_task import MonitorOximetriaTask
+
+class AlertaCriticaTask(threading.Thread, Observer[Union[float, Tuple[int, int], int]]):
+    def __init__(self, monitor_temp, monitor_presion, monitor_frecuencia, 
+                 monitor_oximetria, paciente, personal_notificar):
+        # ... código existente ...
+        self._monitor_oximetria = monitor_oximetria
+        self._ultima_oximetria = None
+        
+        # Suscribirse
+        monitor_oximetria.agregar_observador(self)
+
+    def actualizar(self, evento) -> None:
+        """Recibe notificaciones de sensores."""
+        if isinstance(evento, int) and 85 <= evento <= 100:
+            # Es oximetría
+            self._ultima_oximetria = evento
+            self._evaluar_alertas()
+
+    def _evaluar_alertas(self) -> None:
+        """Evalúa si hay valores críticos."""
+        # ... código existente ...
+        
+        # Evaluar oximetría
+        if self._ultima_oximetria is not None:
+            if self._ultima_oximetria < OXIMETRIA_CRITICA:
+                self._generar_alerta_critica(
+                    tipo="Saturación de Oxígeno",
+                    valor=f"{self._ultima_oximetria}%"
+                )
+```
+
+#### Paso 4: Usar el Nuevo Sensor
+
+```python
+# Crear sensores
+monitor_temp = MonitorTemperaturaTask(paciente)
+monitor_presion = MonitorPresionTask(paciente)
+monitor_frecuencia = MonitorFrecuenciaTask(paciente)
+monitor_oximetria = MonitorOximetriaTask(paciente)  # Nuevo
+
+# Crear sistema de alertas
+sistema_alertas = AlertaCriticaTask(
+    monitor_temp,
+    monitor_presion,
+    monitor_frecuencia,
+    monitor_oximetria,  # Nuevo
+    paciente,
+    [enfermero, medico]
+)
+
+# Iniciar todos
+monitor_temp.start()
+monitor_presion.start()
+monitor_frecuencia.start()
+monitor_oximetria.start()  # Nuevo
+sistema_alertas.start()
+
+# ... dejar funcionar ...
+
+# Detener todos
+monitor_temp.detener()
+monitor_presion.detener()
+monitor_frecuencia.detener()
+monitor_oximetria.detener()  # Nuevo
+sistema_alertas.detener()
+```
+
+---
+
+## Licencia
+
+Este proyecto es de código abierto y está disponible bajo la **Licencia MIT**.
+
+Franco Vaccarezza legajo:63179
